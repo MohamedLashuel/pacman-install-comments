@@ -1,18 +1,26 @@
 # Pacman Hook for Adding Comments to Explicitly Installed Packages
 
+Fork of [Bekaboo/pacman-install-comments](https://github.com/Bekaboo/pacman-install-comments) with several improvements:
+- Enter package comment directly in the terminal instead of needing vim
+- In the original script, on any package operation, every uncommented explicitly installed package would be added to the file. This script only adds packages to the log file when they are explicitly installed.
+- Cleaned up scripts
+- Added license
+
+The original README is adapted below.
+
 This is a post transaction hook for adding comments to explicitly installed packages through Arch Linux's package manager `pacman`.
 
-The hook is triggered every time there's an installation or uninstallation and invokes a script to add or remove packages from a file to keep it up to date. In addition, if you have `neovim`/`vim`/`vi` installed, it will also open the list file so that you can add comments after each package; in addition you can press "n" to navigate to the next installed package if you have multiple installed in one time.
+The hook is triggered every time a package is installed or uninstalled. When a package is installed, you are prompted to add a comment through the terminal that will be logged.
 
 A list file of explicitly installed packages should look like this:
 
 ```
-pkg_a    # comments
-pkg_b    # ok if you have no comment
-pkg_c
-pkg_d    # comments
+pkg_a	comments
+pkg_b	comments
+pkg_c	comments
 ```
-There must be no space before the package name, comments should be placed after the package name with one or more spaces/tabs.
+
+There must be no space before the package name, comments should be placed after the package name separated by a tab.
 
 **Notice:** You should not have more than one entry for the same package, else all entries of that package will be deleted!
 

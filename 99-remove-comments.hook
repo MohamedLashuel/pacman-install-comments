@@ -1,0 +1,16 @@
+[Trigger]
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = [HOOK] Updating package comments...
+Exec = /usr/bin/bash /etc/pacman.d/scripts/remove-comments-hook
+When = PostTransaction
+NeedsTargets
+Depends = bash
+Depends = sed
+Depends = coreutils
+Depends = diffutils
+Depends = grep
+Depends = pacman
