@@ -1,17 +1,19 @@
 #!/bin/bash
 
-PKGS_DIR="/home/$SUDO_USER/.local/share"
+PKGS_DIR="${SUDO_HOME:-$HOME}/.local/share"
 PKGS_LOGFILE="$PKGS_DIR/pacman-comments.txt"
 
-mkdir -p "$PKGS_DIR"
-touch "$PKGS_LOGFILE"
+if [[ ! -e "$PKGS_LOGFILE" ]]; then
+	mkdir -vp "$PKGS_DIR"
+	touch "$PKGS_LOGFILE"
+	chown "${SUDO_USER:-$USER}:${SUDO_USER:-$USER}" "$PKGS_DIR" "$PKGS_LOGFILE"
+fi
 
 # Get removed packages from stdin
 mapfile -t PKGS_DEL
 
 # Remove entries of uninstalled packages
-for PKG_DEL in "${PKGS_DEL[@]}"
-do
+for PKG_DEL in "${PKGS_DEL[@]}"; do
 	echo "[*] Removing comment for package $PKG_DEL"
-    sed -i "/^$PKG_DEL/d" "$PKGS_LOGFILE"
+    sed -i "/^$PKG_DEL\t/d" "$PKGS_LOGFILE"
 done

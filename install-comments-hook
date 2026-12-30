@@ -1,10 +1,13 @@
 #!/bin/bash
 
-PKGS_DIR="/home/$SUDO_USER/.local/share"
+PKGS_DIR="${SUDO_HOME:-$HOME}/.local/share"
 PKGS_LOGFILE="$PKGS_DIR/pacman-comments.txt"
 
-mkdir -p "$PKGS_DIR"
-touch "$PKGS_LOGFILE"
+if [[ ! -e "$PKGS_LOGFILE" ]]; then
+	mkdir -vp "$PKGS_DIR"
+	touch "$PKGS_LOGFILE"
+	chown "${SUDO_USER:-$USER}:${SUDO_USER:-$USER}" "$PKGS_DIR" "$PKGS_LOGFILE"
+fi
 
 # Get packages from stdin that were explicitly installed
 mapfile -t PKGS_ADD < <(grep -xFf <(pacman -Qeq))
@@ -17,7 +20,7 @@ fi
 if sh -c ": >/dev/tty" >/dev/null 2>/dev/null; then
 	read -rp "$0: provide a comment"$'\n' REASON < /dev/tty
 else
-    REASON="<CHANGE THIS>"
+    REASON="<NA>"
 fi
 
 # Do nothing if no reason provided
@@ -25,6 +28,8 @@ if [[ -z $REASON ]]; then
 	exit
 fi
 
-printf "%s\t$REASON\n" "${PKGS_ADD[@]}" >> "$PKGS_LOGFILE"
+for pkg in "${PKGS_ADD[@]}"; do
+	printf "%s\t%s\n" "$pkg" "$REASON"
+done >> "$PKGS_LOGFILE"
 
 sort "$PKGS_LOGFILE" -o "$PKGS_LOGFILE"

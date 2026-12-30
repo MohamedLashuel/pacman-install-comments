@@ -14,8 +14,6 @@ prepare() {
 
 install() {
 	cp -v 99-{install,remove}-comments.hook "$HOOK_PATH"
-    chmod +x "$HOOK_PATH"
-
     cp -v {install,remove}-comments-hook "$SCRIPT_PATH"
 
     echo "[+] Done!"

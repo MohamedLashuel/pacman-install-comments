@@ -11,6 +11,5 @@ NeedsTargets
 Depends = bash
 Depends = sed
 Depends = coreutils
-Depends = diffutils
 Depends = grep
 Depends = pacman

@@ -12,17 +12,13 @@ This is a post transaction hook for adding comments to explicitly installed pack
 
 The hook is triggered every time a package is installed or uninstalled. When a package is installed, you are prompted to add a comment through the terminal that will be logged.
 
-A list file of explicitly installed packages should look like this:
+The file is stored in $HOME/.local/share/pacman-comments.txt. It is formatted with each package on one line, with the comment following it separated by a tab:
 
 ```
 pkg_a	comments
 pkg_b	comments
 pkg_c	comments
 ```
-
-There must be no space before the package name, comments should be placed after the package name separated by a tab.
-
-**Notice:** You should not have more than one entry for the same package, else all entries of that package will be deleted!
 
 ## Installation
 
@@ -37,3 +33,5 @@ You may want to add `HookDir = /etc/pacman.d/hooks` to your pacman config file, 
 ```bash
 sudo ./uninstall.sh
 ```
+
+The comment file is not removed by the uninstall script.
